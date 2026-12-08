@@ -1,10 +1,111 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HJ AI TERMINAL</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: #050505;
+    color: #ddd;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+header {
+    background: #171717;
+    border-bottom: 1px solid #a00000;
+    padding: 12px;
+    color: #ff3030;
+    font-weight: bold;
+}
+#terminal {
+    padding: 16px;
+    height: calc(100vh - 45px);
+    overflow-y: auto;
+}
+.red { color: #ff3030; }
+.white { color: #fff; }
+.line { margin: 5px 0; white-space: pre-wrap; }
+#inputline {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+#command {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font: inherit;
+    min-width: 0;
+}
+</style>
 </head>
 <body>
+<header>HJ // AI TERMINAL <span style="color:#777">v1.0</span></header>
+<div id="terminal">
+    <div class="line red">HJ SYSTEM INITIALIZED</div>
+    <div class="line white">Welcome to HJ AI TERMINAL.</div>
+    <div class="line">Web interface: ONLINE</div>
+    <div class="line">Computer bridge: NOT CONNECTED</div>
+    <div class="line red">--------------------------------</div>
+    <div id="output"></div>
+    <div id="inputline">
+        <span class="red">HJ&gt;</span>
+        <input id="command" autofocus autocomplete="off" spellcheck="false">
+    </div>
+</div>
+<script>
+const input = document.getElementById("command");
+const output = document.getElementById("output");
+const terminal = document.getElementById("terminal");
+
+function print(text, color = "") {
+    const line = document.createElement("div");
+    line.className = "line " + color;
+    line.textContent = text;
+    output.appendChild(line);
+    terminal.scrollTop = terminal.scrollHeight;
+}
+
+input.addEventListener("keydown", function(e) {
+    if (e.key !== "Enter") return;
+
+    const cmd = input.value.trim();
+    input.value = "";
+    if (!cmd) return;
+
+    print("HJ> " + cmd, "white");
+
+    const c = cmd.toLowerCase();
+
+    if (c === "help") {
+        print("Available commands:", "red");
+        print("help       - Show commands");
+        print("status     - Show system status");
+        print("clear      - Clear terminal");
+        print("about      - About HJ AI TERMINAL");
+    }
+    else if (c === "status") {
+        print("WEB: ONLINE", "red");
+        print("BRIDGE: DISCONNECTED");
+        print("AI: NOT CONNECTED");
+    }
+    else if (c === "about") {
+        print("HJ AI TERMINAL v1.0");
+        print("Created for the HJ system.");
+    }
+    else if (c === "clear") {
+        output.innerHTML = "";
+    }
+    else {
+        print("Unknown command. Type help.", "red");
+    }
+});
+</script>
 </body>
 </html>
